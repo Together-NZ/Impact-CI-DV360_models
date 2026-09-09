@@ -126,7 +126,7 @@ SELECT *,    CASE
     END AS publisher,
     REGEXP_EXTRACT(line_item, r'PLATFORM_([^_]+)') AS audience_name,
     CASE WHEN ARRAY_LENGTH(SPLIT(creative_name, '_')) >= 8 THEN SPLIT(creative_name, '_')[SAFE_OFFSET(7)] 
-         ELSE 'Other' END AS creative_descr,
+         ELSE creative_name END AS creative_descr,
     CASE WHEN ARRAY_LENGTH(SPLIT(creative_name, '_')) >= 7 THEN SPLIT(creative_name, '_')[SAFE_OFFSET(5)] 
          
          ELSE 'Other' END AS ad_format_detail,
