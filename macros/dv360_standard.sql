@@ -124,7 +124,7 @@ SELECT *,    CASE
         WHEN LOWER(campaign_name) LIKE '%stuff%' OR LOWER(creative_name) LIKE '%stuff%' THEN 'Stuff'
         ELSE 'Dv360'
     END AS publisher,
-    REGEXP_EXTRACT(line_item, r'PLATFORM_([^_]+)') AS audience_name,
+    REGEXP_EXTRACT(line_item, r'(?i)(?:^|_)(?:COMBO|PLATFORM)_([^_]+)') AS audience_name,
     CASE WHEN ARRAY_LENGTH(SPLIT(creative_name, '_')) >= 8 THEN SPLIT(creative_name, '_')[SAFE_OFFSET(7)] 
          ELSE creative_name END AS creative_descr,
     CASE WHEN ARRAY_LENGTH(SPLIT(creative_name, '_')) >= 7 THEN SPLIT(creative_name, '_')[SAFE_OFFSET(5)] 

@@ -92,7 +92,6 @@ SELECT
     creative_name,
     youtube_ad_group,
     youtube_ad_group_id,
-    --REGEXP_EXTRACT(line_item, r'PLATFORM_([^_]+)') AS audience_name,
     CASE WHEN LOWER(campaign_name) LIKE '%dg%' OR
     LOWER(campaign_name) LIKE '%demand gen%'  OR (LOWER(campaign_name) LIKE '%demand%' 
     AND LOWER(campaign_name) LIKE '%gen%') THEN 'Demand Gen'
@@ -101,7 +100,7 @@ SELECT
     END AS publisher,
     'Youtube Video' AS media_format,
 
-    REGEXP_EXTRACT(line_item, r'PLATFORM_([^_]+)') AS audience_name,
+    REGEXP_EXTRACT(line_item, r'(?i)(?:^|_)(?:COMBO|PLATFORM)_([^_]+)') AS audience_name,
     CASE  
          WHEN ARRAY_LENGTH(SPLIT(creative_name, '_')) >= 8 THEN SPLIT(creative_name, '_')[SAFE_OFFSET(7)] 
          ELSE creative_name END AS creative_descr,
